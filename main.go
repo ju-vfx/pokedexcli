@@ -6,7 +6,13 @@ import (
 	"os"
 )
 
+type config struct {
+	Next		string
+	Previous 	string
+}
+
 func main() {
+	conf := &config{}
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for ;; {
@@ -18,7 +24,7 @@ func main() {
 		if !ok {
 			fmt.Println("Unknown command")
 		} else {
-			cmd.callback()
+			cmd.callback(conf)
 		}
 		
 	}
