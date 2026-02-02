@@ -1,31 +1,16 @@
 package main
 
 import (
-	"fmt"
-	"bufio"
-	"os"
+	"time"
+
+	"github.com/ju-vfx/pokedexcli/internal/pokeapi"
 )
 
-type config struct {
-	Next		string
-	Previous 	string
-}
-
 func main() {
-	conf := &config{}
-	scanner := bufio.NewScanner(os.Stdin)
-
-	for ;; {
-		fmt.Print("Pokedex > ")
-		scanner.Scan()
-		text := scanner.Text()
-		cleanText := cleanInput(text)
-		cmd, ok := getCommands()[cleanText[0]]
-		if !ok {
-			fmt.Println("Unknown command")
-		} else {
-			cmd.callback(conf)
-		}
-		
+	pokeClient := pokeapi.NewClient(5*time.Second, time.Minute*5)
+	cfg := &config{
+		pokeapiClient: pokeClient,
 	}
+
+	startRepl(cfg)
 }
