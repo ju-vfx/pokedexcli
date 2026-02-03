@@ -45,7 +45,3 @@ func (c *Client) Catch(pokemonId string) (Pokemon, error) {
 	c.cache.Add(url, dat)
 	return pokemonResp, nil
 }
-
-func (c *Client) PokedexAdd(pokemon Pokemon) {
-	c.pokedex[pokemon.Name] = pokemon
-}
