@@ -10,3 +10,7 @@ func (c *Client) PokedexGet(pokemonId string) (Pokemon, bool) {
 	}
 	return Pokemon{}, false
 }
+
+func (c *Client) PokedexGetAll() (map[string]Pokemon) {
+	return c.pokedex
+}
